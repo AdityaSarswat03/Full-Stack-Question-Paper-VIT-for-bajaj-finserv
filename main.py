@@ -17,7 +17,7 @@ EMAIL = "adityasarswat17@gmal.com"
 ROLL = "22BCE3002"
 
 class InputData(BaseModel):
-    data: List[Any] = []
+    data: List[Any]
 
 def is_integer_like(s: Any) -> bool:
     if isinstance(s, int):
@@ -44,8 +44,12 @@ def alternating_caps(s: str) -> str:
 def root():
     return {"status": "VIT BFHL API is running"}
 
+@app.get("/bfhl")
+async def bfhl_get():
+    return {"operation_code": 1}
+
 @app.post("/bfhl")
-async def bfhl(payload: InputData):
+async def bfhl_post(payload: InputData):
     try:
         data = payload.data if isinstance(payload.data, list) else []
         odd_numbers: List[str] = []
